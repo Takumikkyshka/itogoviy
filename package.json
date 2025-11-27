@@ -1,0 +1,39 @@
+{
+  "name": "blueberries-shop",
+  "version": "1.0.0",
+  "description": "Интернет-магазин с микросервисной архитектурой - MVP",
+  "private": true,
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.20.0",
+    "@reduxjs/toolkit": "^2.0.1",
+    "react-redux": "^9.0.4",
+    "axios": "^1.6.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "vite": "^5.0.8",
+    "concurrently": "^8.2.2"
+  },
+  "scripts": {
+    "dev": "concurrently -n frontend,auth,products,orders -c blue,green,yellow,red \"npm run dev:frontend\" \"npm run dev:auth\" \"npm run dev:products\" \"npm run dev:orders\"",
+    "dev:frontend": "vite",
+    "dev:services": "concurrently -n auth,products,orders -c green,yellow,red \"npm run dev:auth\" \"npm run dev:products\" \"npm run dev:orders\"",
+    "dev:auth": "cd services/auth-service && npm start",
+    "dev:products": "cd services/products-service && npm start",
+    "dev:orders": "cd services/orders-service && npm start",
+    "dev:safe": "node scripts/start-services-safe.js",
+    "init:all": "node scripts/init-all-db.js",
+    "install:all": "npm install && node scripts/install-services.js",
+    "verify": "node scripts/verify-services.js",
+    "check:jwt": "node scripts/check-jsonwebtoken.js",
+    "fix:orders": "node scripts/fix-orders-jwt.js",
+    "add:products": "node scripts/add-more-products.js",
+    "check:services": "node scripts/check-services.js",
+    "test:products": "node scripts/test-products-service.js",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}
+

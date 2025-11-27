@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [ main, master ]
+  push:
+    branches: [ main, master ]
+
+jobs:
+  frontend:
+    name: Frontend Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm install
+      
+      - name: Build
+        run: npm run build
+      
+      - name: Check build
+        run: |
+          if [ ! -d "dist" ]; then
+            echo "Build failed - dist directory not found"
+            exit 1
+          fi
+
+  auth-service:
+    name: Auth Service Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: |
+          cd services/auth-service
+          npm install
+      
+      - name: Check service structure
+        run: |
+          cd services/auth-service
+          test -f server.js || exit 1
+          test -f package.json || exit 1
+
+  products-service:
+    name: Products Service Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: |
+          cd services/products-service
+          npm install
+      
+      - name: Check service structure
+        run: |
+          cd services/products-service
+          test -f server.js || exit 1
+          test -f package.json || exit 1
+
+  orders-service:
+    name: Orders Service Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: |
+          cd services/orders-service
+          npm install
+      
+      - name: Check service structure
+        run: |
+          cd services/orders-service
+          test -f server.js || exit 1
+          test -f package.json || exit 1
+
+  all-services:
+    name: All Services Check
+    runs-on: ubuntu-latest
+    needs: [frontend, auth-service, products-service, orders-service]
+    steps:
+      - uses: actions/checkout@v3
+      - name: All checks passed
+        run: echo "✅ All services validated successfully"
+
